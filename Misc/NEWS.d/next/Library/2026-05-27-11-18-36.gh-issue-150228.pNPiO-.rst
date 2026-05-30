@@ -1,0 +1,8 @@
+:func:`site.addsitedir` now accepts an optional *startup_state* keyword
+argument that lets callers batch-process :pep:`829` startup configuration
+files across multiple site directories before any startup code runs.  The new
+:class:`site.StartupState` class maintains the batch state, and callers can
+instantiate one of these to control the batching process.  The
+:data:`!defer_processing_start_files` argument and the
+``process_startup_files()`` function added earlier in the 3.15 cycle have been
+removed; use :meth:`site.StartupState.process` instead.
